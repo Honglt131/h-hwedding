@@ -1,0 +1,79 @@
+/* Above the page and the invitation cover (99999), below the theme's preloader (999999). */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Three layers, each animating transform only: fall (+ drift), sway, flutter. */
+.petal {
+  position: absolute;
+  top: -40px;
+  left: var(--left);
+  animation: fall var(--fall) linear var(--delay) infinite;
+}
+
+.sway {
+  display: block;
+  animation: sway var(--sway-time) ease-in-out infinite alternate;
+}
+
+/* A leaf-shaped petal: two rounded opposite corners, lit from one side. */
+.shape {
+  display: block;
+  width: var(--size);
+  height: calc(var(--size) * 0.78);
+  border-radius: 150% 0 150% 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), transparent 60%),
+    linear-gradient(135deg, var(--light), var(--deep));
+  opacity: var(--opacity);
+  box-shadow: 0 1px 3px rgba(200, 168, 152, 0.25);
+  animation: flutter var(--spin-time) linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 80px), 0);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
+
+/* Tumbling in 3D reads as a petal catching the air, not a spinning sticker. */
+@keyframes flutter {
+  0% {
+    transform: rotate3d(1, 0.4, 0, 0deg) rotate(0deg);
+  }
+  50% {
+    transform: rotate3d(1, 0.4, 0, 180deg) rotate(120deg);
+  }
+  100% {
+    transform: rotate3d(1, 0.4, 0, 360deg) rotate(240deg);
+  }
+}
+
+/* Phones: fewer petals for the smaller screen. */
+@media (max-width: 575px) {
+  .petal:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}

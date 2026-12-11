@@ -1,5 +1,6 @@
 import { CoupleSection } from "@/components/home/CoupleSection";
 import { EventSection } from "@/components/home/EventSection";
+import { FallingPetals } from "@/components/home/FallingPetals";
 import { GallerySection } from "@/components/home/GallerySection";
 import { GiftSection } from "@/components/home/GiftSection";
 import { Hero } from "@/components/home/Hero";
@@ -15,6 +16,7 @@ export default function HomePage() {
     <div className="page-wrapper">
       <Preloader />
       <Invitation />
+      <FallingPetals />
       <AutoScroll waitForInvitation />
       <Hero />
       <CoupleSection />
