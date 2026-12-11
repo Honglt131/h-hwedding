@@ -1,10 +1,6 @@
 /*
- * On laptop widths the side-by-side couple photo (762px wide) and the theme's 520-660px name
- * bubbles don't fit next to each other, so the photo covered the text. Between 1200px and 1599px
- * the photo and the bubbles are scaled down so the text stays clear. Below 1200px the theme
- * already shrinks the photo to 350px. Doubled class: outranks the theme's five-class selectors.
- */
-/*
+ * Doubled classes throughout: they outrank the theme's five-class selectors.
+ *
  * The point-parallax plugin positions each photo absolutely, so its box shrinks to the room left of
  * its `left` offset. After a window resize that ratchets the bride's photo down to a fraction of the
  * groom's and the two no longer line up. Sizing the box to the photo keeps both identical. (Below
@@ -16,28 +12,63 @@
   }
 }
 
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .section.section :global(.couple-item-wrap .couple-img) {
-    max-width: 560px;
+/*
+ * The text stays centred in its bubble, exactly where the theme puts it; the couple photo
+ * (763x822) is as large as it can be without covering any of that text. From 1600px up that is the
+ * theme untouched, photo at full size. Below, the bubbles keep the theme's smaller 520px shape up to
+ * 1599px, their text is a touch narrower (330px), and the photo is capped per range.
+ *
+ * The caps come from measuring, at each width, the widest photo that puts no pixel on any line of
+ * text (1200px: 439, 1279: 553, 1288: 571, 1366: 667, 1400: 553, 1440: 588, 1480: 728, 1510+: full;
+ * 1024: 227, 1121: 298, 1150: 324), less a small margin. The limit is not monotonic because the
+ * theme changes the section height at 1400px, which moves the bubbles.
+ */
+@media (min-width: 992px) and (max-width: 1599px) {
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text) {
+    width: 330px;
   }
+}
 
+@media (min-width: 1400px) and (max-width: 1599px) {
   .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .shape-bg),
   .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .outer-shape svg) {
-    width: 460px;
-    height: 265px;
+    width: 520px;
+    height: 300px;
   }
+}
 
-  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text) {
-    width: 300px;
+@media (min-width: 992px) and (max-width: 1120px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 21vw;
   }
+}
 
-  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text h3) {
-    font-size: 34px;
-    margin-bottom: 8px;
+@media (min-width: 1121px) and (max-width: 1199px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 25vw;
   }
+}
 
-  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text p) {
-    font-size: 15px;
-    line-height: 1.6;
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 35vw;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 42vw;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1479px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 38vw;
+  }
+}
+
+@media (min-width: 1480px) and (max-width: 1599px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 47vw;
   }
 }

@@ -25,7 +25,7 @@ Khi cuộn tới phần giới thiệu cô dâu – chú rể, ảnh hai ngườ
 | Khung chữ Hoàng   | `center-top`              | `left`                   |
 | Khung chữ Hồng    | `left-bottom`             | `right-bottom`           |
 
-Hai ảnh `groom.png` và `bride.png` có cùng khung 762×760: khi cùng dừng ở `middle` chúng chồng khít lên nhau và ghép thành ảnh hai người đứng cạnh nhau. Ở màn 1200–1599px, ảnh và khung chữ được thu nhỏ (`src/components/home/Couple.module.css`) để ảnh không che chữ.
+Hai ảnh `groom.png` và `bride.png` có cùng khung 763×822: khi cùng dừng ở `middle` chúng chồng khít lên nhau và ghép thành ảnh hai người đứng cạnh nhau, tay gần chạm nhau. Chữ luôn nằm giữa khung nền đúng như template. Từ 1600px giữ nguyên template, ảnh hiển thị đủ kích thước; dưới 1600px khung chữ dùng cỡ 520px của theme, chữ hẹp lại một chút (330px), và ảnh được giới hạn theo từng khoảng màn hình (`src/components/home/Couple.module.css`) — các giới hạn này đo được để ảnh không bao giờ che chữ.
 
 ## Cơ chế hoạt động
 
