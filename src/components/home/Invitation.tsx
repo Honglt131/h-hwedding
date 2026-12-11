@@ -7,6 +7,11 @@ import { COUPLE, MUSIC_SRC } from "./wedding";
 
 const LEAVE_MS = 900; // matches the cover's fade-out in Invitation.module.css
 
+/** Jump, not glide: Bootstrap turns on smooth scrolling, which would show the page sliding up. */
+function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
 /**
  * A full-screen "open the invitation" cover. Opening it is the guest's first tap, which is what
  * lets the browser start the background music; after that a button toggles the music.
@@ -18,6 +23,12 @@ export function Invitation() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
   const wantsMusic = useRef(false); // the guest's choice, so a hidden tab can resume it
+
+  // A reload would put the guest back mid-page behind the cover: the invitation always opens at the top.
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    scrollToTop();
+  }, []);
 
   // Hold the page still behind the cover, and hand the guest the "open" button.
   useEffect(() => {
@@ -61,6 +72,7 @@ export function Invitation() {
   }
 
   function openInvitation() {
+    scrollToTop();
     play();
     setCover("leaving");
     window.dispatchEvent(new Event(INVITATION_OPENED));
