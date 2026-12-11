@@ -1,0 +1,33 @@
+/* The theme paints a grey band behind the top of the slider; the grid doesn't need it. */
+.section::before {
+  display: none;
+}
+
+/* Doubled class to outrank the theme's own padding on this section. */
+.section.section {
+  padding-top: 60px;
+}
+
+/* Photos fill each row left to right, then continue on the next row. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Same frame for every photo, so portrait and landscape shots line up. */
+.item img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

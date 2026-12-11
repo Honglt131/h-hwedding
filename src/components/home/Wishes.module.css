@@ -1,0 +1,55 @@
+.card {
+  height: 100%;
+}
+
+.column {
+  margin-bottom: 40px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 40px 60px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.item {
+  padding: 18px 0;
+  border-bottom: 1px solid #e0e0e0;
+  overflow-wrap: anywhere;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.name {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #657150;
+}
+
+.message {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.empty {
+  padding: 0 40px 60px;
+  margin: 0;
+  text-align: center;
+}
+
+.status {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+@media (max-width: 575px) {
+  .list,
+  .empty {
+    padding: 0 10px 20px;
+  }
+}
