@@ -9,7 +9,7 @@ export function Hero() {
               <div className="col-xl-6 col-lg-6 col-12">
                 <div className="wpo-static-hero-inner">
                   <div className="slide-title-sub wow fadeInUp" data-wow-duration="1400ms">
-                    <h3>Lucas & Mia</h3>
+                    <h3>Hoàng & Hồng</h3>
                   </div>{" "}
                   <div className="slide-title wow fadeInUp" data-wow-duration="1500ms">
                     <h2>Trân Trọng Kính Mời</h2>

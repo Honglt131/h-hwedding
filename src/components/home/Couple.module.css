@@ -1,0 +1,43 @@
+/*
+ * On laptop widths the side-by-side couple photo (764px wide) and the theme's 520-660px name
+ * bubbles don't fit next to each other, so the photo covered the text. Between 1200px and 1599px
+ * the photo and the bubbles are scaled down so the text stays clear. Below 1200px the theme
+ * already shrinks the photo to 350px. Doubled class: outranks the theme's five-class selectors.
+ */
+/*
+ * The point-parallax plugin positions each photo absolutely, so its box shrinks to the room left of
+ * its `left` offset. After a window resize that ratchets the bride's photo down to a fraction of the
+ * groom's and the two no longer line up. Sizing the box to the photo keeps both identical. (Below
+ * 992px the theme lets the photo follow the column width, so this stays off there.)
+ */
+@media (min-width: 992px) {
+  .section.section :global(.couple-img-wrap > .point__item) {
+    width: max-content;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .section.section :global(.couple-item-wrap .couple-img) {
+    max-width: 560px;
+  }
+
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .shape-bg),
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .outer-shape svg) {
+    width: 460px;
+    height: 265px;
+  }
+
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text) {
+    width: 300px;
+  }
+
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text h3) {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-bg .couple-text p) {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}

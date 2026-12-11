@@ -18,12 +18,14 @@ Khi cuộn tới phần giới thiệu cô dâu – chú rể, ảnh hai ngườ
   - `data-point`: điểm đích sẽ trượt tới
   - `data-path="280"`: tốc độ trượt. Phần tử tới đích khi section mới cuộn được khoảng 1/2.8 ≈ 36% quãng đường, rồi dừng ở đó (tuỳ chọn `stoponpoint` mặc định bật).
 
-| Phần tử          | Bắt đầu (`data-position`) | Trượt tới (`data-point`) |
-| ---------------- | ------------------------- | ------------------------ |
-| Ảnh cô dâu       | `left-top`                | `middle`                 |
-| Ảnh chú rể       | `right`                   | `middle`                 |
-| Khung chữ Jane   | `center-top`              | `left`                   |
-| Khung chữ Robert | `left-bottom`             | `right-bottom`           |
+| Phần tử           | Bắt đầu (`data-position`) | Trượt tới (`data-point`) |
+| ----------------- | ------------------------- | ------------------------ |
+| Ảnh chú rể        | `left-top`                | `middle`                 |
+| Ảnh cô dâu        | `right`                   | `middle`                 |
+| Khung chữ Hoàng   | `center-top`              | `left`                   |
+| Khung chữ Hồng    | `left-bottom`             | `right-bottom`           |
+
+Hai ảnh `groom.png` và `bride.png` có cùng khung 764×760: khi cùng dừng ở `middle` chúng chồng khít lên nhau và ghép thành ảnh hai người đứng cạnh nhau. Ở màn 1200–1599px, ảnh và khung chữ được thu nhỏ (`src/components/home/Couple.module.css`) để ảnh không che chữ.
 
 ## Cơ chế hoạt động
 
