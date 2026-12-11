@@ -30,7 +30,8 @@ export function Hero() {
       <div className="static-hero-right">
         <div className="static-hero-img scene" id="scene">
           <div className="static-hero-img-inner">
-            <img className="zoom" src="/assets/images/slider/hero-2.jpg" alt="" />{" "}
+            {/* Photos are 2x for sharp retina rendering; width keeps the template's layout size. */}
+            <img className="zoom" src="/assets/images/slider/hero-2.jpg" width={461} alt="" />{" "}
             <div className="hero-img-inner-shape">
               <img src="/assets/images/slider/shape9.svg" alt="" />
             </div>{" "}
@@ -46,12 +47,12 @@ export function Hero() {
           </div>{" "}
           <div className="inner-image-1">
             <span className="layer" data-depth="0.25">
-              <img src="/assets/images/slider/inner-1.jpg" alt="" />
+              <img src="/assets/images/slider/inner-1.jpg" width={261} alt="" />
             </span>
           </div>{" "}
           <div className="inner-image-2">
             <span className="layer" data-depth="0.45">
-              <img src="/assets/images/slider/inner-2.jpg" alt="" />
+              <img src="/assets/images/slider/inner-2.jpg" width={260} alt="" />
             </span>
           </div>
         </div>
