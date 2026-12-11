@@ -1,5 +1,5 @@
 /*
- * On laptop widths the side-by-side couple photo (764px wide) and the theme's 520-660px name
+ * On laptop widths the side-by-side couple photo (762px wide) and the theme's 520-660px name
  * bubbles don't fit next to each other, so the photo covered the text. Between 1200px and 1599px
  * the photo and the bubbles are scaled down so the text stays clear. Below 1200px the theme
  * already shrinks the photo to 350px. Doubled class: outranks the theme's five-class selectors.
