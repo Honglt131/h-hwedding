@@ -7,6 +7,8 @@ export function CoupleSection() {
           <div className="row align-items-center">
             <div className="col col-md-12 col-12">
               <div className="couple-item-wrap pointparallax">
+                {/* bride.png and groom.png share one canvas: stacked centred they rebuild the photo,
+                    with the groom on the left — so he slides in from the left, she from the right. */}
                 <div className="couple-img-wrap">
                   <div
                     className="couple-common point__item"
@@ -15,12 +17,12 @@ export function CoupleSection() {
                     data-path="280"
                   >
                     <div className="couple-img">
-                      <img src="/assets/images/couple/bride.png" alt="" />
+                      <img src="/assets/images/couple/groom.png" alt="" />
                     </div>
                   </div>{" "}
                   <div className="couple-common point__item" data-position="right" data-point="middle" data-path="280">
                     <div className="couple-img">
-                      <img src="/assets/images/couple/groom.png" alt="" />
+                      <img src="/assets/images/couple/bride.png" alt="" />
                     </div>
                   </div>
                 </div>{" "}
