@@ -5,14 +5,25 @@
   z-index: 100000;
   overflow: hidden;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
 
-/* Three layers, each animating transform only: fall (+ drift), sway, flutter. */
+/* Shown once the script has spread the petals over the screen. */
+.layer[data-ready="true"] {
+  opacity: 1;
+}
+
+.defs {
+  position: absolute;
+}
+
+/* Position (fall, drift, scroll) is set from the script; the layers below only animate in CSS. */
 .petal {
   position: absolute;
-  top: -40px;
-  left: var(--left);
-  animation: fall var(--fall) linear var(--delay) infinite;
+  top: 0;
+  left: 0;
+  will-change: transform;
 }
 
 .sway {
@@ -20,27 +31,19 @@
   animation: sway var(--sway-time) ease-in-out infinite alternate;
 }
 
-/* A leaf-shaped petal: two rounded opposite corners, lit from one side. */
+/* A fixed starting angle per petal, and the 3D space the tumble happens in. */
+.tilt {
+  display: block;
+  transform: rotate(var(--tilt));
+  perspective: 240px;
+}
+
 .shape {
   display: block;
   width: var(--size);
-  height: calc(var(--size) * 0.78);
-  border-radius: 150% 0 150% 0;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), transparent 60%),
-    linear-gradient(135deg, var(--light), var(--deep));
+  height: calc(var(--size) * 1.2);
   opacity: var(--opacity);
-  box-shadow: 0 1px 3px rgba(200, 168, 152, 0.25);
-  animation: flutter var(--spin-time) linear infinite;
-}
-
-@keyframes fall {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(var(--drift), calc(100vh + 80px), 0);
-  }
+  animation: tumble var(--tumble-time) ease-in-out infinite alternate;
 }
 
 @keyframes sway {
@@ -52,23 +55,19 @@
   }
 }
 
-/* Tumbling in 3D reads as a petal catching the air, not a spinning sticker. */
-@keyframes flutter {
+/* Rocking over and back while slowly turning: how a petal catches the air. */
+@keyframes tumble {
   0% {
-    transform: rotate3d(1, 0.4, 0, 0deg) rotate(0deg);
+    transform: rotateZ(-25deg) rotateX(0deg) rotateY(-10deg);
   }
-  50% {
-    transform: rotate3d(1, 0.4, 0, 180deg) rotate(120deg);
+  35% {
+    transform: rotateZ(10deg) rotateX(55deg) rotateY(15deg);
+  }
+  70% {
+    transform: rotateZ(40deg) rotateX(-35deg) rotateY(30deg);
   }
   100% {
-    transform: rotate3d(1, 0.4, 0, 360deg) rotate(240deg);
-  }
-}
-
-/* Phones: fewer petals for the smaller screen. */
-@media (max-width: 575px) {
-  .petal:nth-child(n + 13) {
-    display: none;
+    transform: rotateZ(70deg) rotateX(20deg) rotateY(-5deg);
   }
 }
 
