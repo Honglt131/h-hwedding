@@ -6,11 +6,15 @@ const SPEED = 250; // px per second
 const START_DELAY = 2000; // lets the preloader finish first
 const TOUCH_RESUME_DELAY = 2000;
 
+/** Dispatched on window when a guest opens the invitation cover. */
+export const INVITATION_OPENED = "invitation:opened";
+
 /**
  * Scrolls the page down by itself. It holds still while the mouse is over the page, a finger is
  * on the screen or a form field has focus, and carries on from wherever the page is once they leave.
+ * With `waitForInvitation`, the start delay only begins once the invitation cover has been opened.
  */
-export function AutoScroll() {
+export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: boolean }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -63,11 +67,17 @@ export function AutoScroll() {
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
-    const startTimer = setTimeout(() => {
-      frame = requestAnimationFrame(step);
-    }, START_DELAY);
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      startTimer = setTimeout(() => {
+        frame = requestAnimationFrame(step);
+      }, START_DELAY);
+    };
+    if (waitForInvitation) window.addEventListener(INVITATION_OPENED, start, { once: true });
+    else start();
 
     return () => {
+      window.removeEventListener(INVITATION_OPENED, start);
       clearTimeout(startTimer);
       clearTimeout(touchTimer);
       cancelAnimationFrame(frame);
@@ -77,7 +87,7 @@ export function AutoScroll() {
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, []);
+  }, [waitForInvitation]);
 
   return null;
 }
