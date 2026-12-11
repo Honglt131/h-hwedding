@@ -34,9 +34,8 @@ const seeded = mulberry32(20261215);
 const between = (min: number, max: number, rnd = seeded) => min + rnd() * (max - min);
 
 /**
- * Each petal has a depth (0 far .. 1 near). Near petals are bigger, more opaque, fall faster and
- * slide more when the page scrolls; far ones are small, faint and slow. Sorted far to near so near
- * petals are drawn on top.
+ * Each petal has a depth (0 far .. 1 near). Near petals are bigger, more opaque and fall faster;
+ * far ones are small, faint and slow. Sorted far to near so near petals are drawn on top.
  */
 const PETALS = Array.from({ length: COUNT }, (_, i) => {
   const depth = seeded();
@@ -56,10 +55,8 @@ const PETALS = Array.from({ length: COUNT }, (_, i) => {
 }).sort((a, b) => a.depth - b.depth);
 
 /**
- * Petals drifting down over the whole page. They live in the space in front of the page rather
- * than on the glass: when the page scrolls they slide with it a little (near ones more than far
- * ones) and ease to a stop, and any petal that leaves the screen comes back on the other side.
- * Never catches clicks; off for reduced motion.
+ * Petals falling inside the screen: scrolling the page doesn't move them. A petal that falls out
+ * of view comes back in at the top somewhere new. Never catches clicks; off for reduced motion.
  */
 export function FallingPetals() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -83,18 +80,9 @@ export function FallingPetals() {
         y: Math.random() * height,
         fall: 32 + depth * 60 + Math.random() * 12, // px per second
         drift: (Math.random() - 0.5) * 24, // px per second, sideways
-        // Share of the page's scroll the petal follows. Kept small enough that while the page
-        // auto-scrolls (250 px/s) every petal still falls instead of floating upwards.
-        parallax: 0.05 + depth * 0.15,
       };
     });
 
-    let lastScroll = window.scrollY;
-    let pendingScroll = 0; // scroll not yet passed on to the petals, eased in over a few frames
-    const onScroll = () => {
-      pendingScroll += window.scrollY - lastScroll;
-      lastScroll = window.scrollY;
-    };
     const onResize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -105,19 +93,14 @@ export function FallingPetals() {
     const step = (now: number) => {
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
-      const scrolled = pendingScroll * (1 - Math.exp(-dt * 7)); // ~150 ms ease
-      pendingScroll -= scrolled;
 
       for (const p of petals) {
         if (!p.active) continue;
-        p.y += p.fall * dt - scrolled * p.parallax;
+        p.y += p.fall * dt;
         p.x += p.drift * dt;
-        // Off the bottom: back in at the top (and the other way round when scrolling down fast).
+        // Off the bottom: back in at the top, somewhere new.
         if (p.y > height + 60) {
           p.y = -50;
-          p.x = Math.random() * width;
-        } else if (p.y < -80) {
-          p.y = height + 40;
           p.x = Math.random() * width;
         }
         if (p.x < -60) p.x = width + 40;
@@ -127,14 +110,12 @@ export function FallingPetals() {
       frame = requestAnimationFrame(step);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     frame = requestAnimationFrame(step);
     layer.dataset.ready = "true";
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
   }, []);
