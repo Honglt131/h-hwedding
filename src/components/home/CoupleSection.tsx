@@ -7,20 +7,36 @@ export function CoupleSection() {
           <div className="row align-items-center">
             <div className="col col-md-12 col-12">
               <div className="couple-item-wrap pointparallax">
-                <div className="couple-img-wrap">
-                  <div
-                    className="couple-common point__item"
-                    data-position="left-top"
-                    data-point="middle"
-                    data-path="280"
-                  >
-                    <div className="couple-img">
-                      <img src="/assets/images/couple/bride.png" alt="" />
+                <div
+                  className="couple-img-wrap"
+                  style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 0 }}
+                >
+                  <div className="couple-common">
+                    <div className="couple-img" style={{ maxWidth: "none" }}>
+                      <img
+                        src="/assets/images/couple/groom.png"
+                        alt="Chú rể Minh Hoàng"
+                        style={{
+                          height: "clamp(360px, 46vw, 660px)",
+                          width: "auto",
+                          maxWidth: "none",
+                          display: "block",
+                        }}
+                      />
                     </div>
-                  </div>{" "}
-                  <div className="couple-common point__item" data-position="right" data-point="middle" data-path="280">
-                    <div className="couple-img">
-                      <img src="/assets/images/couple/groom.png" alt="" />
+                  </div>
+                  <div className="couple-common">
+                    <div className="couple-img" style={{ maxWidth: "none" }}>
+                      <img
+                        src="/assets/images/couple/bride.png"
+                        alt="Cô dâu Ngọc Hồng"
+                        style={{
+                          height: "clamp(360px, 46vw, 660px)",
+                          width: "auto",
+                          maxWidth: "none",
+                          display: "block",
+                        }}
+                      />
                     </div>
                   </div>
                 </div>{" "}

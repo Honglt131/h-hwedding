@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ThemeScripts } from "@/components/layout/ThemeScripts";
 
 export const metadata: Metadata = {
-  title: "Lucas & Mia – Thiệp Cưới",
+  title: "Hoàng & Hồng – Thiệp Cưới",
   authors: [{ name: "wpOceans" }],
   icons: { shortcut: { url: "/assets/images/favicon.png", type: "image/png" } },
 };
