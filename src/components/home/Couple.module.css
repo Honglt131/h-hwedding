@@ -91,31 +91,41 @@
   }
 }
 
-/* Mobile & small tablet: keep sliding animation active while preventing overlap. */
+/* Mobile & small tablet: keep sliding animation active, trim vertical whitespace, and make couple slightly larger. */
 @media (max-width: 767px) {
+  .section.section {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+
   .section.section :global(.couple-img-wrap) {
-    min-height: 360px;
+    min-height: 290px !important;
+    margin: -18px 0 -18px !important;
   }
 
   .section.section :global(.couple-img-wrap > .point__item) {
     width: max-content;
-    min-height: 340px !important;
+    min-height: 270px !important;
+  }
+
+  .section.section :global(.couple-text-wrap .couple-common) {
+    min-height: auto !important;
   }
 
   .section.section :global(.couple-img-wrap > .point__item:first-child) {
-    margin-left: -28px;
+    margin-left: -22px;
   }
 
   .section.section :global(.couple-img-wrap > .point__item:last-child) {
-    margin-left: 28px;
+    margin-left: 22px;
   }
 
   .section.section :global(.couple-img-wrap > .point__item:last-child .couple-img) {
-    margin-top: 24px !important;
+    margin-top: 26px !important;
   }
 
   .section.section :global(.couple-img-wrap .couple-img img) {
-    height: clamp(210px, 50vw, 320px) !important;
+    height: clamp(245px, 58vw, 370px) !important;
     width: auto !important;
   }
 }

@@ -23,7 +23,7 @@ export function CoupleSection() {
                         src="/assets/images/couple/groom.png"
                         alt="Chú rể"
                         style={{
-                          height: "clamp(360px, 45vw, 640px)",
+                          height: "clamp(380px, 47vw, 680px)",
                           width: "auto",
                           maxWidth: "none",
                           display: "block",
@@ -37,7 +37,7 @@ export function CoupleSection() {
                         src="/assets/images/couple/bride.png"
                         alt="Cô dâu"
                         style={{
-                          height: "clamp(360px, 45vw, 640px)",
+                          height: "clamp(380px, 47vw, 680px)",
                           width: "auto",
                           maxWidth: "none",
                           display: "block",
