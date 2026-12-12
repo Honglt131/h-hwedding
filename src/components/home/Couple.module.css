@@ -118,12 +118,16 @@
     order: 3;
   }
 
-  .section.section :global(.couple-text-wrap .couple-text-bg) {
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-l-item .couple-text-bg),
+  .section.section :global(.couple-item-wrap .couple-text-wrap .couple-text-r-item .couple-text-bg) {
     position: relative !important;
     top: auto !important;
     left: auto !important;
+    right: auto !important;
     transform: none !important;
     margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 340px !important;
     min-height: auto !important;
   }
 

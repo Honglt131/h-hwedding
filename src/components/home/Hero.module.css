@@ -51,4 +51,11 @@
   :global(.static-hero-img-inner .hero-img-inner-shape) {
     display: none;
   }
+
+  /* Keep hero photo contained inside hero section so it does not overlap CoupleSection below. */
+  :global(.static-hero-s2) {
+    overflow: hidden;
+    height: auto !important;
+    padding-bottom: 32px !important;
+  }
 }
