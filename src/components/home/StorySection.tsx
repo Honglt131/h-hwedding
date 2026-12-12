@@ -9,12 +9,12 @@ export function StorySection() {
         <div className="wpo-story-wrap">
           <div className="wpo-story-item">
             <div className="row">
-              <div className="col col-lg-6 col-12">
+              <div className="col col-lg-6 col-12 order-lg-1 order-2">
                 <div className="wpo-story-img">
                   <img src="/assets/images/story/4.jpg" alt="" />
                 </div>
               </div>{" "}
-              <div className="col col-lg-6 col-12">
+              <div className="col col-lg-6 col-12 order-lg-2 order-1">
                 <div className="wpo-story-content wow flipInX" data-wow-duration="1000ms" style={{ paddingTop: "48px" }}>
                   <h2>Lần đầu gặp gỡ</h2>{" "}
                   <p>
@@ -62,12 +62,12 @@ export function StorySection() {
           </div>{" "}
           <div className="wpo-story-item">
             <div className="row">
-              <div className="col col-lg-6 col-12 order-lg-2 order-1">
+              <div className="col col-lg-6 col-12 order-lg-2 order-2">
                 <div className="wpo-story-img">
                   <img src="/assets/images/story/5.jpg" alt="" />
                 </div>
               </div>{" "}
-              <div className="col col-lg-6 col-12 order-lg-1 order-2">
+              <div className="col col-lg-6 col-12 order-lg-1 order-1">
                 <div className="wpo-story-content wow flipInX" data-wow-duration="1000ms" style={{ paddingTop: "48px" }}>
                   <h2>Anh ngỏ lời, em đồng ý</h2>{" "}
                   <p>
@@ -115,12 +115,12 @@ export function StorySection() {
           </div>{" "}
           <div className="wpo-story-item">
             <div className="row">
-              <div className="col col-lg-6 col-12">
+              <div className="col col-lg-6 col-12 order-lg-1 order-2">
                 <div className="wpo-story-img">
                   <img src="/assets/images/story/6.jpg" alt="" />
                 </div>
               </div>{" "}
-              <div className="col col-lg-6 col-12">
+              <div className="col col-lg-6 col-12 order-lg-2 order-1">
                 <div className="wpo-story-content wow flipInX" data-wow-duration="1000ms" style={{ paddingTop: "48px" }}>
                   <h2>Ngày đính hôn</h2>{" "}
                   <p>
