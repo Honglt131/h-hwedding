@@ -1,0 +1,52 @@
+@media (min-width: 992px) {
+  .heroInner {
+    margin-top: -170px;
+    margin-left: -48px;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 10;
+}
+
+.nameBox {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.nameHeading {
+  font-size: clamp(1.95rem, 3.6vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 700;
+  text-shadow: 0 0 0.8px currentColor;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  gap: 0.22em;
+  padding: 8px 20px;
+}
+
+.inviteHeading {
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  line-height: 1.25;
+}
+
+@media (max-width: 767px) {
+  .nameHeading {
+    font-size: clamp(1.35rem, 5.8vw, 1.95rem);
+    padding: 6px 12px;
+  }
+
+  .inviteHeading {
+    font-size: clamp(1.55rem, 6.2vw, 2.1rem);
+  }
+
+  /* Hide the upper wavy white lines on mobile so they do not cut across faces. */
+  :global(.static-hero-img-inner .hero-img-inner-shape) {
+    display: none;
+  }
+}

@@ -91,29 +91,31 @@
   }
 }
 
-/* Mobile & small tablet: place groom & bride cleanly side-by-side without overlapping. */
+/* Mobile & small tablet: keep sliding animation active while preventing overlap. */
 @media (max-width: 767px) {
   .section.section :global(.couple-img-wrap) {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 0;
+    min-height: 360px;
   }
 
-  .section.section :global(.couple-img-wrap > .couple-common) {
-    position: static !important;
-    transform: none !important;
-    min-height: auto !important;
-    width: auto !important;
+  .section.section :global(.couple-img-wrap > .point__item) {
+    width: max-content;
+    min-height: 340px !important;
   }
 
-  .section.section :global(.couple-img-wrap > .couple-common:last-child .couple-img) {
+  .section.section :global(.couple-img-wrap > .point__item:first-child) {
+    margin-left: -28px;
+  }
+
+  .section.section :global(.couple-img-wrap > .point__item:last-child) {
+    margin-left: 28px;
+  }
+
+  .section.section :global(.couple-img-wrap > .point__item:last-child .couple-img) {
     margin-top: 24px !important;
-    margin-left: -10px;
   }
 
   .section.section :global(.couple-img-wrap .couple-img img) {
-    height: clamp(220px, 54vw, 340px) !important;
+    height: clamp(210px, 50vw, 320px) !important;
     width: auto !important;
   }
 }
