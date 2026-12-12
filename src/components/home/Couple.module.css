@@ -91,25 +91,53 @@
   }
 }
 
-/* Mobile & small tablet: keep sliding animation active, trim vertical whitespace, and make couple slightly larger. */
+/* Mobile & small tablet: stack Hoàng -> sliding Couple -> Hồng cleanly with zero overlap or dead space. */
 @media (max-width: 767px) {
   .section.section {
-    padding-top: 36px !important;
-    padding-bottom: 36px !important;
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    overflow: hidden;
+  }
+
+  .section.section :global(.couple-item-wrap) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .section.section :global(.couple-text-wrap) {
+    display: contents !important;
+  }
+
+  .section.section :global(.couple-text-l-item) {
+    order: 1;
+  }
+
+  .section.section :global(.couple-text-r-item) {
+    order: 3;
+  }
+
+  .section.section :global(.couple-text-wrap .couple-text-bg) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    min-height: auto !important;
   }
 
   .section.section :global(.couple-img-wrap) {
+    order: 2;
+    position: relative;
     min-height: 290px !important;
-    margin: -18px 0 -18px !important;
+    margin: 0 !important;
   }
 
   .section.section :global(.couple-img-wrap > .point__item) {
     width: max-content;
-    min-height: 270px !important;
-  }
-
-  .section.section :global(.couple-text-wrap .couple-common) {
-    min-height: auto !important;
+    min-height: 280px !important;
+    top: 0 !important;
   }
 
   .section.section :global(.couple-img-wrap > .point__item:first-child) {
