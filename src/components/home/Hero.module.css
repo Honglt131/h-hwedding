@@ -21,7 +21,7 @@
   line-height: 1.2;
   font-weight: 700;
   text-shadow: 0 0 0.8px currentColor;
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   flex-wrap: nowrap;
   white-space: nowrap;
