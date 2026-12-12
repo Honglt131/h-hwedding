@@ -90,3 +90,30 @@
     max-width: 49vw;
   }
 }
+
+/* Mobile & small tablet: place groom & bride cleanly side-by-side without overlapping. */
+@media (max-width: 767px) {
+  .section.section :global(.couple-img-wrap) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .section.section :global(.couple-img-wrap > .couple-common) {
+    position: static !important;
+    transform: none !important;
+    min-height: auto !important;
+    width: auto !important;
+  }
+
+  .section.section :global(.couple-img-wrap > .couple-common:last-child .couple-img) {
+    margin-top: 24px !important;
+    margin-left: -10px;
+  }
+
+  .section.section :global(.couple-img-wrap .couple-img img) {
+    height: clamp(220px, 54vw, 340px) !important;
+    width: auto !important;
+  }
+}

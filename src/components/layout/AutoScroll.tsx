@@ -38,7 +38,7 @@ export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: 
         const whole = Math.floor(carry);
         if (whole > 0) {
           carry -= whole;
-          window.scrollBy(0, whole);
+          window.scrollBy({ top: whole, left: 0, behavior: "instant" });
         }
       }
       frame = requestAnimationFrame(step);
@@ -61,9 +61,12 @@ export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: 
       }, TOUCH_RESUME_DELAY);
     };
 
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
     const root = document.documentElement;
-    root.addEventListener("mousemove", onMouseMove, { passive: true });
-    root.addEventListener("mouseleave", onMouseLeave);
+    if (hasFinePointer) {
+      root.addEventListener("mousemove", onMouseMove, { passive: true });
+      root.addEventListener("mouseleave", onMouseLeave);
+    }
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
@@ -81,8 +84,10 @@ export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: 
       clearTimeout(startTimer);
       clearTimeout(touchTimer);
       cancelAnimationFrame(frame);
-      root.removeEventListener("mousemove", onMouseMove);
-      root.removeEventListener("mouseleave", onMouseLeave);
+      if (hasFinePointer) {
+        root.removeEventListener("mousemove", onMouseMove);
+        root.removeEventListener("mouseleave", onMouseLeave);
+      }
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
