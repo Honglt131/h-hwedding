@@ -1,0 +1,97 @@
+.cardBody {
+  text-align: center;
+  color: #4f5946;
+  padding-top: 8px;
+}
+
+.lead {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: #3f4739;
+}
+
+.weekday {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #4f5946;
+}
+
+.dateRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 4px auto 12px;
+}
+
+.dateSide {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 4px;
+  border-top: 1px solid #8a947d;
+  border-bottom: 1px solid #8a947d;
+  color: #4f5946;
+  white-space: nowrap;
+}
+
+.dateDay {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #3f4739;
+  min-width: 48px;
+}
+
+.lunar {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #6b7462;
+  margin-bottom: 14px;
+}
+
+.ringsWrap {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 14px;
+  color: #657150;
+}
+
+.venue {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: #3f4739;
+  margin-bottom: 6px;
+}
+
+.address {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #5f6659;
+  margin-bottom: 16px;
+}
+
+.mapLink {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #657150;
+  border-bottom: 1px solid #657150;
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.mapLink:hover {
+  opacity: 0.75;
+}

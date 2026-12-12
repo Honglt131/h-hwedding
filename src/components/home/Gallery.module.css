@@ -8,16 +8,59 @@
   padding-top: 60px;
 }
 
-/* Photos fill each row left to right, then continue on the next row. */
+/* Grid fills horizontally left-to-right (row by row), with full uncropped photos. */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
 }
 
-/* Same frame for every photo, so portrait and landscape shots line up. */
+.item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(26px) scale(0.95);
+  transition: opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.itemVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.itemLandscape {
+  justify-content: space-between;
+  padding: 22px 8px;
+}
+
+.accentLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b7857;
+  opacity: 0.9;
+  text-align: center;
+  user-select: none;
+}
+
+.accentHeart {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
 .item img {
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 991px) {
@@ -29,5 +72,6 @@
 @media (max-width: 575px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 }

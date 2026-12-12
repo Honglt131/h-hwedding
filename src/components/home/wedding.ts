@@ -17,6 +17,20 @@ export type GiftAccount = {
 };
 
 export const GIFT_ACCOUNTS: GiftAccount[] = [
-  { role: "Chú rể", name: COUPLE.groom, bank: null, accountNumber: null, accountName: null, qr: null },
-  { role: "Cô dâu", name: COUPLE.bride, bank: null, accountNumber: null, accountName: null, qr: null },
+  {
+    role: "Cô dâu",
+    name: COUPLE.bride,
+    bank: "VietinBank — CN Sông Hàn",
+    accountNumber: "106879238260",
+    accountName: "LE THI HONG",
+    qr: "/assets/images/gift/bride-qr.jpg",
+  },
+  {
+    role: "Chú rể",
+    name: COUPLE.groom,
+    bank: "Vietcombank — PGD Cẩm Lệ",
+    accountNumber: "0041000227292",
+    accountName: "PHAM VAN HOANG",
+    qr: "/assets/images/gift/groom-qr.jpg",
+  },
 ];

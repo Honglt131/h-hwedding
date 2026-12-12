@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { CopyButton } from "./CopyButton";
 import styles from "./Gift.module.css";
 import { GIFT_ACCOUNTS, type GiftAccount } from "./wedding";
@@ -38,6 +41,8 @@ function GiftCard({ account }: { account: GiftAccount }) {
 }
 
 export function GiftSection() {
+  const [open, setOpen] = useState(false);
+
   return (
     <section className={`section-padding ${styles.section}`} id="gift">
       <div className="container">
@@ -45,14 +50,29 @@ export function GiftSection() {
           <span>Mừng Cưới</span> <h2>Hộp Mừng Cưới</h2>
         </div>
         <p className={styles.intro}>
-          Sự hiện diện của bạn đã là món quà quý giá nhất. Nếu bạn muốn gửi thêm lời chúc mừng, có thể quét mã
-          QR hoặc chuyển khoản theo thông tin bên dưới.
+          Sự hiện diện của bạn đã là món quà quý giá nhất. Nếu muốn gửi thêm lời chúc và món quà yêu thương đến cô
+          dâu chú rể, bạn có thể xem thông tin bên dưới nhé!
         </p>
-        <div className={styles.cards}>
-          {GIFT_ACCOUNTS.map((account) => (
-            <GiftCard key={account.role} account={account} />
-          ))}
+
+        <div className={styles.toggleWrap}>
+          <button
+            type="button"
+            className={styles.toggleBtn}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <i className="ti-gift" aria-hidden="true" />
+            <span>{open ? "Thu Gọn Hộp Mừng Cưới" : "Mở Hộp Mừng Cưới"}</span>
+          </button>
         </div>
+
+        {open && (
+          <div className={styles.cards}>
+            {GIFT_ACCOUNTS.map((account) => (
+              <GiftCard key={account.role} account={account} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

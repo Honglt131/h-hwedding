@@ -4,11 +4,50 @@
 
 .intro {
   max-width: 620px;
-  margin: -30px auto 50px;
+  margin: -30px auto 34px;
   text-align: center;
   font-size: 17px;
   line-height: 1.7;
   color: #5c5c5c;
+}
+
+.toggleWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 42px;
+  border: 2px solid #657150;
+  border-radius: 999px;
+  background: #657150;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(101, 113, 80, 0.28);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.toggleBtn i {
+  font-size: 21px;
+}
+
+.toggleBtn:hover,
+.toggleBtn:focus-visible {
+  background: #535e41;
+  border-color: #535e41;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(101, 113, 80, 0.34);
 }
 
 .cards {
@@ -16,6 +55,19 @@
   grid-template-columns: repeat(2, minmax(0, 360px));
   justify-content: center;
   gap: 30px;
+  margin-top: 38px;
+  animation: giftReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes giftReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card {

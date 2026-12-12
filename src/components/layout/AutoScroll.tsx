@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SPEED = 250; // px per second
+const SPEED = 160; // px per second
 const START_DELAY = 2000; // lets the preloader finish first
 const TOUCH_RESUME_DELAY = 2000;
 

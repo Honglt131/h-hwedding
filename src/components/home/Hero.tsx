@@ -7,15 +7,52 @@ export function Hero() {
           <div className="container-fluid">
             <div className="row align-items-center">
               <div className="col-xl-6 col-lg-6 col-12">
-                <div className="wpo-static-hero-inner">
-                  <div className="slide-title-sub wow fadeInUp" data-wow-duration="1400ms">
-                    <h3>Hoàng & Hồng</h3>
+                <div
+                  className="wpo-static-hero-inner"
+                  style={{ marginTop: "-170px", marginLeft: "-48px", position: "relative", zIndex: 10 }}
+                >
+                  <div className="slide-title-sub" style={{ width: "fit-content", maxWidth: "100%", margin: "0 auto" }}>
+                    <h3
+                      style={{
+                        fontSize: "clamp(1.95rem, 3.6vw, 3.6rem)",
+                        lineHeight: 1.2,
+                        fontWeight: 700,
+                        textShadow: "0 0 0.8px currentColor",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        flexWrap: "nowrap",
+                        whiteSpace: "nowrap",
+                        justifyContent: "center",
+                        gap: "0.22em",
+                        padding: "8px 20px",
+                      }}
+                    >
+                      <span>Phạm Hoàng</span>
+                      <svg
+                        width="0.68em"
+                        height="0.68em"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                      </svg>
+                      <span>Lê Hồng</span>
+                    </h3>
                   </div>{" "}
-                  <div className="slide-title wow fadeInUp" data-wow-duration="1500ms">
-                    <h2>Trân Trọng Kính Mời</h2>
+                  <div className="slide-title">
+                    <h2 style={{ fontSize: "clamp(2.1rem, 3.4vw, 3.1rem)", lineHeight: 1.25 }}>Trân Trọng Kính Mời</h2>
                   </div>{" "}
-                  <div data-swiper-parallax="400" className="slide-text wow fadeInUp" data-wow-duration="1600ms">
-                    <p>Chúng tôi sẽ tổ chức lễ cưới vào ngày 15 tháng 11, 2024</p>
+                  <div className="slide-text">
+                    <p>
+                      Chúng tôi sẽ tổ chức lễ cưới vào
+                      <br />
+                      ngày 20 tháng 12 năm 2026
+                    </p>
                   </div>{" "}
                   <div className="shape-2 wow fadeInUp" data-wow-duration="1800ms">
                     <img src="/assets/images/slider/shape2.svg" alt="" />
@@ -30,8 +67,7 @@ export function Hero() {
       <div className="static-hero-right">
         <div className="static-hero-img scene" id="scene">
           <div className="static-hero-img-inner">
-            {/* Photos are 2x for sharp retina rendering; width keeps the template's layout size. */}
-            <img className="zoom" src="/assets/images/slider/hero-2.jpg" width={461} alt="" />{" "}
+            <img className="zoom" src="/assets/images/slider/hero-2.jpg" alt="" />{" "}
             <div className="hero-img-inner-shape">
               <img src="/assets/images/slider/shape9.svg" alt="" />
             </div>{" "}
@@ -47,12 +83,12 @@ export function Hero() {
           </div>{" "}
           <div className="inner-image-1">
             <span className="layer" data-depth="0.25">
-              <img src="/assets/images/slider/inner-1.jpg" width={261} alt="" />
+              <img src="/assets/images/slider/inner-1.jpg" alt="Chú rể" style={{ borderRadius: "50%" }} />
             </span>
           </div>{" "}
           <div className="inner-image-2">
             <span className="layer" data-depth="0.45">
-              <img src="/assets/images/slider/inner-2.jpg" width={260} alt="" />
+              <img src="/assets/images/slider/inner-2.jpg" alt="Cô dâu" style={{ borderRadius: "50%" }} />
             </span>
           </div>
         </div>

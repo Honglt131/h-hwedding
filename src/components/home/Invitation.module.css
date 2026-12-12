@@ -43,7 +43,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 460px;
+  max-width: 540px;
   text-align: center;
   transition: transform 0.9s ease;
 }
@@ -55,9 +55,9 @@
 /* Arch photo with a thin offset frame, echoing the hero's arch. */
 .photo {
   position: relative;
-  height: min(42vh, 380px);
+  height: min(47vh, 435px);
   aspect-ratio: 7 / 10;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
 .photo::before {
@@ -78,7 +78,7 @@
 
 .kicker {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -88,7 +88,7 @@
 .names {
   margin: 6px 0 10px;
   font-family: "Playball", cursive;
-  font-size: clamp(40px, 9vw, 60px);
+  font-size: clamp(46px, 10vw, 70px);
   font-weight: 400;
   line-height: 1.2;
   color: #657150;
@@ -99,9 +99,9 @@
 }
 
 .message {
-  max-width: 340px;
-  margin: 0 0 26px;
-  font-size: 16px;
+  max-width: 390px;
+  margin: 0 0 28px;
+  font-size: 18px;
   line-height: 1.6;
   color: #5c5c5c;
 }
@@ -110,12 +110,12 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 34px;
+  padding: 16px 40px;
   border: 0;
   border-radius: 999px;
   background: #657150;
   color: #fff;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   letter-spacing: 0.05em;
   cursor: pointer;

@@ -15,16 +15,34 @@ export function CoupleSection() {
                   <div
                     className="couple-common point__item"
                     data-position="left-top"
-                    data-point="middle"
-                    data-path="280"
+                    data-point="39-50"
+                    data-path="270"
                   >
-                    <div className="couple-img">
-                      <img src="/assets/images/couple/groom.png" alt="" />
+                    <div className="couple-img" style={{ maxWidth: "none" }}>
+                      <img
+                        src="/assets/images/couple/groom.png"
+                        alt="Chú rể"
+                        style={{
+                          height: "clamp(360px, 45vw, 640px)",
+                          width: "auto",
+                          maxWidth: "none",
+                          display: "block",
+                        }}
+                      />
                     </div>
                   </div>{" "}
-                  <div className="couple-common point__item" data-position="right" data-point="middle" data-path="280">
-                    <div className="couple-img">
-                      <img src="/assets/images/couple/bride.png" alt="" />
+                  <div className="couple-common point__item" data-position="right" data-point="61-50" data-path="270">
+                    <div className="couple-img" style={{ maxWidth: "none", marginTop: "68px" }}>
+                      <img
+                        src="/assets/images/couple/bride.png"
+                        alt="Cô dâu"
+                        style={{
+                          height: "clamp(360px, 45vw, 640px)",
+                          width: "auto",
+                          maxWidth: "none",
+                          display: "block",
+                        }}
+                      />
                     </div>
                   </div>
                 </div>{" "}
@@ -53,8 +71,8 @@ export function CoupleSection() {
                       <div className="couple-text">
                         <h3>Hoàng</h3>{" "}
                         <p>
-                          Chân thành, điềm đạm và luôn là chỗ dựa vững chắc. Chú rể yêu âm nhạc, mê nấu ăn và những
-                          chuyến đi cùng người mình thương.
+                          Chân thành, điềm đạm và luôn là chỗ dựa vững chắc. Chú rể yêu âm nhạc, đam mê bếp núc (cụ
+                          thể là nấu mồi ngon)
                         </p>{" "}
                         <div className="social">
                           <ul>
@@ -105,8 +123,8 @@ export function CoupleSection() {
                       <div className="couple-text">
                         <h3>Hồng</h3>{" "}
                         <p>
-                          Dịu dàng, ấm áp và luôn mang đến tiếng cười cho mọi người xung quanh. Cô dâu yêu hoa, thích
-                          du lịch và những buổi chiều bình yên bên gia đình.
+                          Dịu dàng, ấm áp và yên bình. Cô dâu yêu âm nhạc, thích đi đây đi đó, ăn ngon và tận hưởng
+                          những điều nhỏ xinh trong cuộc sống.
                         </p>{" "}
                         <div className="social">
                           <ul>
