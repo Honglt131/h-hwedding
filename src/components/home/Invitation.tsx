@@ -1,11 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { INVITATION_OPENED } from "@/components/layout/AutoScroll";
 import styles from "./Invitation.module.css";
 import { COUPLE, MUSIC_SRC } from "./wedding";
 
 const LEAVE_MS = 900; // matches the cover's fade-out in Invitation.module.css
+const VOLUME_KEY = "wedding-music-volume";
+
+/** iPhone and iPad keep `volume` at 1 (only the hardware buttons change it), so the slider would do nothing there. */
+function volumeIsSettable(): boolean {
+  const probe = new Audio();
+  probe.volume = 0.5;
+  return Math.abs(probe.volume - 0.5) < 0.01;
+}
+
+/** The volume this guest picked last time, 0-100. */
+function savedVolume(): number {
+  try {
+    const saved = localStorage.getItem(VOLUME_KEY);
+    const value = Number(saved);
+    if (saved !== null && value >= 0 && value <= 100) return value;
+  } catch {
+    // storage blocked, e.g. a private window
+  }
+  return 100;
+}
 
 /** Jump, not glide: Bootstrap turns on smooth scrolling, which would show the page sliding up. */
 function scrollToTop() {
@@ -20,6 +40,8 @@ export function Invitation() {
   const [cover, setCover] = useState<"shown" | "leaving" | "gone">("shown");
   const [hasMusic, setHasMusic] = useState(true);
   const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(100);
+  const [canSetVolume, setCanSetVolume] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
   const wantsMusic = useRef(false); // the guest's choice, so a hidden tab can resume it
@@ -41,6 +63,10 @@ export function Invitation() {
       root.style.overflow = previous;
     };
   }, [cover]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume / 100;
+  }, [volume]);
 
   useEffect(() => {
     if (cover !== "leaving") return;
@@ -73,9 +99,22 @@ export function Invitation() {
 
   function openInvitation() {
     scrollToTop();
+    setCanSetVolume(volumeIsSettable());
+    const startVolume = savedVolume();
+    setVolume(startVolume);
+    if (audioRef.current) audioRef.current.volume = startVolume / 100;
     play();
     setCover("leaving");
     window.dispatchEvent(new Event(INVITATION_OPENED));
+  }
+
+  function changeVolume(value: number) {
+    setVolume(value);
+    try {
+      localStorage.setItem(VOLUME_KEY, String(value));
+    } catch {
+      // storage blocked: the choice just isn't remembered
+    }
   }
 
   function toggleMusic() {
@@ -127,17 +166,39 @@ export function Invitation() {
         onError={() => setHasMusic(false)}
       />
       {cover !== "shown" && hasMusic && (
-        <button
-          type="button"
-          className={styles.music}
-          data-playing={playing}
-          aria-pressed={playing}
-          aria-label={playing ? "Tắt nhạc" : "Bật nhạc"}
-          title={playing ? "Tắt nhạc" : "Bật nhạc"}
-          onClick={toggleMusic}
-        >
-          <i className="ti-music-alt" aria-hidden="true" />
-        </button>
+        <div className={styles.musicDock}>
+          <button
+            type="button"
+            className={styles.music}
+            data-playing={playing}
+            data-muted={volume === 0}
+            aria-pressed={playing}
+            aria-label={playing ? "Tắt nhạc" : "Bật nhạc"}
+            title={playing ? "Tắt nhạc" : "Bật nhạc"}
+            onClick={toggleMusic}
+          >
+            <i className="ti-music-alt" aria-hidden="true" />
+          </button>
+          {/* Slides out on hover (or keyboard focus) on devices that let a page set the volume. */}
+          {canSetVolume && (
+            <div className={styles.volume}>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={volume}
+                aria-label="Âm lượng nhạc"
+                aria-valuetext={`${volume}%`}
+                style={{ "--fill": `${volume}%` } as CSSProperties}
+                onChange={(e) => changeVolume(Number(e.target.value))}
+              />
+              <span className={styles.volumeValue} aria-hidden="true">
+                {volume}
+              </span>
+            </div>
+          )}
+        </div>
       )}
     </>
   );

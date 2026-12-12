@@ -5,6 +5,14 @@ export const COUPLE = { groom: "Hoàng", bride: "Hồng" } as const;
 /** Background music, started when a guest opens the invitation. The music button hides if the file is missing. */
 export const MUSIC_SRC = "/assets/audio/wedding.mp3";
 
+/**
+ * Google Apps Script web app that stores the guests' wishes in a Google Sheet (setup steps in
+ * scripts/wishes-google-sheet.gs). Leave empty to keep them in data/wishes.json, which only works
+ * on a machine with a writable disk, not on Vercel.
+ */
+export const WISHES_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbx_-maSsb9OOYDamUOoWD3foWr-GUtTF3eaFUFj2Cv5GZ1Ntb1JVzqDR-MYjB8L1NQ4Zg/exec";
+
 export type GiftAccount = {
   role: string;
   name: string;

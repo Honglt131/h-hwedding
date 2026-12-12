@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Gallery.module.css";
 
+export type GalleryImage = { src: string; width: number; height: number };
+
 interface GalleryGridProps {
-  images: string[];
+  images: GalleryImage[];
 }
 
 const TOP_QUOTES = [
@@ -25,6 +28,12 @@ const BOTTOM_QUOTES = [
   "Our Happily Ever After",
 ];
 
+const STAGGER_MS = 140; // gap between photos that come into view together
+const MAX_WAIT_MS = 5000; // a photo still loading after this long fades in anyway
+
+/** Grid column widths, so each device downloads a photo only as large as its cell. */
+const SIZES = "(max-width: 575px) 50vw, (max-width: 991px) 33vw, 25vw";
+
 function TinyHeart() {
   return (
     <svg
@@ -42,103 +51,108 @@ function TinyHeart() {
   );
 }
 
+/**
+ * Each photo fades in once it has scrolled into view and finished loading, a beat after its
+ * neighbours. Until then it carries `data-autoscroll-wait`, so the auto-scroll waits for it.
+ */
 export function GalleryGrid({ images }: GalleryGridProps) {
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [landscapeMap, setLandscapeMap] = useState<Record<string, boolean>>({});
-  const startedRef = useRef(false);
+  const [revealed, setRevealed] = useState<boolean[]>(() => images.map(() => false));
+  const onPhotoLoad = useRef<(index: number) => void>(() => {});
 
   useEffect(() => {
-    const el = gridRef.current;
-    if (!el) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+    const items = Array.from(grid.children) as HTMLElement[];
+    const loaded = new Set<number>();
+    const inView = new Set<number>();
+    const queued = new Set<number>();
+    const queue: number[] = [];
+    const waits: ReturnType<typeof setTimeout>[] = [];
+    let timer: ReturnType<typeof setTimeout> | null = null;
 
-    // Detect already-cached landscape images on mount
-    const detected: Record<string, boolean> = {};
-    el.querySelectorAll("img").forEach((img) => {
-      const srcAttr = img.getAttribute("src");
-      if (srcAttr && img.complete && img.naturalWidth > img.naturalHeight) {
-        detected[srcAttr] = true;
+    const drain = () => {
+      const next = queue.shift();
+      if (next === undefined) {
+        timer = null;
+        return;
       }
-    });
-    if (Object.keys(detected).length > 0) {
-      requestAnimationFrame(() => {
-        setLandscapeMap((prev) => ({ ...prev, ...detected }));
-      });
-    }
-
-    let timer: ReturnType<typeof setInterval> | null = null;
-
-    const startReveal = () => {
-      if (startedRef.current) return;
-      startedRef.current = true;
-      setVisibleCount(1);
-      timer = setInterval(() => {
-        setVisibleCount((prev) => {
-          if (prev >= images.length) {
-            if (timer) clearInterval(timer);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }, 780);
+      setRevealed((prev) => prev.map((value, i) => value || i === next));
+      timer = setTimeout(drain, STAGGER_MS);
     };
+    const tryReveal = (index: number) => {
+      if (queued.has(index) || !inView.has(index) || !loaded.has(index)) return;
+      queued.add(index);
+      queue.push(index);
+      if (!timer) drain();
+    };
+    const markLoaded = (index: number) => {
+      loaded.add(index);
+      tryReveal(index);
+    };
+    onPhotoLoad.current = markLoaded;
 
-    if (!("IntersectionObserver" in window)) {
-      startReveal();
-      return;
-    }
+    // Photos served from the browser cache can finish before this effect runs.
+    items.forEach((item, index) => {
+      if (item.querySelector("img")?.complete) loaded.add(index);
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          startReveal();
-          observer.disconnect();
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const index = items.indexOf(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+          inView.add(index);
+          waits.push(setTimeout(() => markLoaded(index), MAX_WAIT_MS));
+          tryReveal(index);
         }
       },
-      { threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
+    items.forEach((item) => observer.observe(item));
 
-    observer.observe(el);
     return () => {
       observer.disconnect();
-      if (timer) clearInterval(timer);
+      waits.forEach(clearTimeout);
+      if (timer) clearTimeout(timer);
+      onPhotoLoad.current = () => {};
     };
-  }, [images.length]);
+  }, [images]);
 
   return (
     <div ref={gridRef} className={`portfolio-grids ${styles.grid}`}>
-      {images.map((src, index) => {
-        const isLandscape = Boolean(landscapeMap[src]);
-        const topText = TOP_QUOTES[index % TOP_QUOTES.length];
-        const bottomText = BOTTOM_QUOTES[index % BOTTOM_QUOTES.length];
+      {images.map(({ src, width, height }, index) => {
+        const isLandscape = width > height;
+        const visible = revealed[index];
 
         return (
           <div
             className={`grid ${styles.item} ${isLandscape ? styles.itemLandscape : ""} ${
-              index < visibleCount ? styles.itemVisible : ""
+              visible ? styles.itemVisible : ""
             }`}
+            data-autoscroll-wait={visible ? undefined : ""}
             key={src}
           >
             {isLandscape && (
               <div className={styles.accentLine}>
                 <TinyHeart />
-                <span>{topText}</span>
+                <span>{TOP_QUOTES[index % TOP_QUOTES.length]}</span>
                 <TinyHeart />
               </div>
             )}
 
             <div className="img-holder">
               <a href={src} className="fancybox" data-fancybox-group="gall-1">
-                <img
+                <Image
                   src={src}
+                  width={width}
+                  height={height}
+                  sizes={SIZES}
                   alt=""
                   className="img img-responsive"
-                  onLoad={(e) => {
-                    const img = e.currentTarget;
-                    if (img.naturalWidth > img.naturalHeight && !landscapeMap[src]) {
-                      setLandscapeMap((prev) => ({ ...prev, [src]: true }));
-                    }
-                  }}
+                  onLoad={() => onPhotoLoad.current(index)}
+                  onError={() => onPhotoLoad.current(index)}
                 />
                 <div className="hover-content">
                   <i className="ti-plus" />
@@ -149,7 +163,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
             {isLandscape && (
               <div className={styles.accentLine}>
                 <TinyHeart />
-                <span>{bottomText}</span>
+                <span>{BOTTOM_QUOTES[index % BOTTOM_QUOTES.length]}</span>
                 <TinyHeart />
               </div>
             )}

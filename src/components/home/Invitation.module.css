@@ -144,12 +144,20 @@
 }
 
 /* Music toggle: bottom-left, opposite the theme's back-to-top button. */
-.music {
+.musicDock {
   position: fixed;
   left: 20px;
   bottom: 20px;
   z-index: 9999;
   display: flex;
+  align-items: center;
+}
+
+.music {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 46px;
@@ -177,14 +185,102 @@
   animation: spin 4s linear infinite;
 }
 
-/* Paused: a diagonal strike through the note. */
-.music[data-playing="false"]::after {
+/* Paused or volume at 0: a diagonal strike through the note. */
+.music[data-playing="false"]::after,
+.music[data-muted="true"]::after {
   content: "";
   position: absolute;
   width: 26px;
   height: 2px;
   background: #fff;
   transform: rotate(-45deg);
+}
+
+/* Volume pill, tucked behind the button until the dock is hovered. */
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  margin-left: -19px;
+  padding: 0 14px 0 31px;
+  border-radius: 0 999px 999px 0;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+@media (hover: hover) {
+  .musicDock:hover .volume {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.musicDock:has(:focus-visible) .volume {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.volume input {
+  width: 112px;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, #657150 var(--fill), #e3e6dc var(--fill));
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.volume input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #657150;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  -webkit-appearance: none;
+}
+
+.volume input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #657150;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.volume input::-moz-range-track {
+  background: transparent;
+}
+
+.volume input:focus-visible {
+  outline: 2px solid #c8a898;
+  outline-offset: 6px;
+}
+
+.volumeValue {
+  min-width: 2em;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #5c5c5c;
 }
 
 @keyframes spin {
@@ -194,9 +290,12 @@
 }
 
 @media (max-width: 575px) {
-  .music {
+  .musicDock {
     left: 14px;
     bottom: 14px;
+  }
+
+  .music {
     width: 42px;
     height: 42px;
   }
@@ -211,5 +310,9 @@
   .open,
   .music[data-playing="true"] i {
     animation: none;
+  }
+
+  .volume {
+    transition: none;
   }
 }

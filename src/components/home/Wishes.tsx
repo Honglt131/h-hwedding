@@ -33,9 +33,10 @@ export function Wishes() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, message }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      setWishes((current) => [data as Wish, ...current]);
+      // A crashed server can answer with an empty or HTML body, so don't assume JSON.
+      const data = (await res.json().catch(() => null)) as (Wish & { error?: string }) | null;
+      if (!res.ok || !data) throw new Error(data?.error ?? "");
+      setWishes((current) => [data, ...current]);
       setMessage("");
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Không gửi được lời chúc. Vui lòng thử lại.");

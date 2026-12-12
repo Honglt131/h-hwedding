@@ -22,8 +22,8 @@
   justify-content: center;
   opacity: 0;
   transform: translateY(26px) scale(0.95);
-  transition: opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .itemVisible {
@@ -73,5 +73,13 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
