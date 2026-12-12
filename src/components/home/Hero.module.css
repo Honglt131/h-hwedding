@@ -26,8 +26,8 @@
   flex-wrap: nowrap;
   white-space: nowrap;
   justify-content: center;
-  gap: 0.38em;
-  padding: 8px 20px;
+  gap: 0.55em;
+  padding: 8px 22px;
 }
 
 .inviteHeading {
@@ -38,8 +38,8 @@
 
 @media (max-width: 767px) {
   .nameHeading {
-    font-size: clamp(1.25rem, 5.4vw, 1.85rem);
-    gap: 0.32em;
+    font-size: clamp(1.2rem, 5.1vw, 1.8rem);
+    gap: 0.48em;
     padding: 6px 12px;
   }
 
