@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 
-const SPEED = 160; // px per second
+const DESKTOP_SPEED = 160; // px per second
+const MOBILE_SPEED = 220; // px per second on touch devices
 const START_DELAY = 2000; // lets the preloader finish first
 const TOUCH_RESUME_DELAY = 2000;
 
@@ -30,11 +31,14 @@ export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: 
       return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
     };
 
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const speed = hasFinePointer ? DESKTOP_SPEED : MOBILE_SPEED;
+
     const step = (now: number) => {
       const elapsed = last ? now - last : 0;
       last = now;
       if (!mouseInside && !touching && !typing() && !document.hidden) {
-        carry += (SPEED * Math.min(elapsed, 100)) / 1000;
+        carry += (speed * Math.min(elapsed, 100)) / 1000;
         const whole = Math.floor(carry);
         if (whole > 0) {
           carry -= whole;
@@ -61,7 +65,6 @@ export function AutoScroll({ waitForInvitation = false }: { waitForInvitation?: 
       }, TOUCH_RESUME_DELAY);
     };
 
-    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
     const root = document.documentElement;
     if (hasFinePointer) {
       root.addEventListener("mousemove", onMouseMove, { passive: true });
