@@ -59,3 +59,64 @@
     padding-bottom: 32px !important;
   }
 }
+
+/*
+ * Desktop: the theme sizes "Trân Trọng Kính Mời" by breakpoint (50/60/80/90px), but the groom's
+ * round photo moves in and out of the text column in a sawtooth as the hero image resizes. These
+ * ranges follow the theme's breakpoints and keep the heading at least ~16px clear of every photo;
+ * outside them the theme's size already fits.
+ */
+@media (min-width: 992px) and (max-width: 1111px) {
+  .inviteHeading {
+    font-size: min(50px, calc(42px + (100vw - 992px) * 0.17)) !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .inviteHeading {
+    font-size: min(60px, calc(56px + (100vw - 1200px) * 0.17)) !important;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1439px) {
+  .inviteHeading {
+    font-size: 70px !important;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .inviteHeading {
+    font-size: min(90px, calc(52px + (100vw - 1440px) * 0.19)) !important;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 1799px) {
+  .inviteHeading {
+    font-size: min(90px, calc(46px + (100vw - 1600px) * 0.19)) !important;
+  }
+}
+
+@media (min-width: 1800px) and (max-width: 1839px) {
+  .inviteHeading {
+    font-size: min(90px, calc(84px + (100vw - 1800px) * 0.2)) !important;
+  }
+}
+
+/* Same idea for the bordered name box, which reaches the photo in two of those ranges. */
+@media (min-width: 1400px) and (max-width: 1439px) {
+  .nameHeading {
+    font-size: 48px !important;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1519px) {
+  .nameHeading {
+    font-size: min(50px, calc(38px + (100vw - 1440px) * 0.14)) !important;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 1699px) {
+  .nameHeading {
+    font-size: min(50px, calc(35px + (100vw - 1600px) * 0.14)) !important;
+  }
+}
